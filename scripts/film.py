@@ -122,9 +122,12 @@ def shot_prompt(script: dict, shot: dict) -> str:
 
 
 def write_prompts(slug: str) -> list[dict]:
-    cfg = load_config().get("cinematic", {})
     d = video_dir(slug)
     script = read_json(d / "script.json")
+    if script.get("format") == "comedy":
+        from comedy import write_prompts as comedy_prompts
+        return comedy_prompts(slug)
+    cfg = load_config().get("cinematic", {})
     aspect = cfg.get("aspect", "9:16")
     rows = []
     lines = [f"# {script['title']}", "", f"Aspect ratio: **{aspect}** · clip length: 4/6/8 s as listed · "

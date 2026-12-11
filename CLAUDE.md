@@ -1,7 +1,12 @@
 # ai-youtube-shorts-automation: AI video channel pipeline
 
-Three formats, chosen by `config.json -> video.format`:
-- **"cinematic"** (current): short AI films. Shots are generated with Google Veo / Gemini Omni in **Google Flow**
+Four formats, chosen by `config.json -> video.format`:
+- **"comedy"** (current, Instagram Reels only): 20-45 s realistic AI comedy sketches ("AI slop" humour). 2-4 clips
+  of up to 15 s in which the characters speak their own lines (no narrator). Clips from Google Flow (Gemini Omni Flash,
+  `/film-clips`) or fal.ai (`scripts/fal_video.py`, `comedy.engine = "fal"`, model `comedy.fal_model`). Render:
+  `ComedyReel` 1080x1920 with hook banner + dialogue captions -> `out/comedy/<slug>-reel.mp4` + caption `.txt`.
+  Command: `/make-reel [premise]`. Script code: `scripts/comedy.py`. Never uploaded to YouTube.
+- **"cinematic"**: short AI films. Shots are generated with Google Veo / Gemini Omni in **Google Flow**
   (the user's Google AI Pro account) or through the Gemini API, then assembled here with narration and captions.
 - "stickman": free, code-drawn stick-figure stories (Tiko). "facts": motion-graphics explainers.
 

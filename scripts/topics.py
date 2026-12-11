@@ -22,8 +22,10 @@ def plan_prompt(cfg: dict, fmt: str) -> str:
     today = dt.date.today()
     queue = queued_ideas(fmt)[:40]
     past = [h.get("title", "") for h in load_history()][-40:]
-    style = ("a short cinematic AI film (8-second shots, epic visuals, a narrator)" if fmt == "cinematic"
-             else "a stick-figure story video answering one 'why' or 'how' question")
+    style = {"cinematic": "a short cinematic AI film (8-second shots, epic visuals, a narrator)",
+             "comedy": "a 20-45 second realistic AI comedy sketch for Instagram Reels (absurd premise, talking"
+                       " characters, played straight); trends, memes and relatable moments work best"}.get(
+        fmt, "a stick-figure story video answering one 'why' or 'how' question")
     return f"""You plan topics for a YouTube Shorts channel. Today is {today:%A %d %B %Y}. Audience region: {region}.
 
 Channel niche: {ch['niche']}

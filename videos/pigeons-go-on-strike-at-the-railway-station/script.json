@@ -1,0 +1,98 @@
+{
+  "title": "Pigeons go on strike at the railway station",
+  "hook_text": "BREAKING: the pigeons have unionised",
+  "caption": "Honestly their demands are reasonable. Whose side are you on? 🕊️",
+  "hashtags": [
+    "comedy",
+    "aicomedy",
+    "funnyreels",
+    "pigeons",
+    "breakingnews",
+    "indianmemes",
+    "reelsindia",
+    "aivideo",
+    "relatable",
+    "lol"
+  ],
+  "style": "Photorealistic live TV news field report filmed on a broadcast camera, vertical 9:16 framing, busy Indian railway station platform in daylight, natural light, slight handheld movement, realistic everyday look",
+  "characters": [
+    {
+      "id": "reporter",
+      "name": "The reporter",
+      "look": "a serious Indian woman TV news reporter in her 30s, neat shoulder-length black hair, navy blazer over a white shirt, holding a red-foam microphone, calm professional news voice"
+    },
+    {
+      "id": "pigeon",
+      "name": "Union leader pigeon",
+      "look": "a large grey city pigeon with an iridescent green-purple neck, wearing a tiny yellow hard hat, standing on a wooden crate, talks with a gruff, tired trade-union-leader voice and moving beak"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "shot",
+      "characters": [
+        "reporter",
+        "pigeon"
+      ],
+      "visual": "The reporter stands on the platform facing the camera. Behind her, dozens of pigeons stand in a neat line on the platform edge holding tiny blank cardboard picket signs in their beaks. The union leader pigeon stands on a crate beside her.",
+      "camera": "medium shot, eye level, steady news framing",
+      "sound": "station announcements, train horn in the distance, pigeons cooing",
+      "lines": [
+        {
+          "who": "reporter",
+          "say": "Breaking news. Pigeons at the central station are officially on strike."
+        },
+        {
+          "who": "pigeon",
+          "say": "No crumbs, no peace!"
+        }
+      ],
+      "seconds": 10
+    },
+    {
+      "type": "shot",
+      "characters": [
+        "reporter",
+        "pigeon"
+      ],
+      "visual": "The reporter holds the microphone down to the union leader pigeon on the crate. The pigeon leans into the microphone and speaks seriously, bobbing its head.",
+      "camera": "close-up two-shot on the pigeon and the microphone",
+      "sound": "platform crowd murmur, a train arriving",
+      "lines": [
+        {
+          "who": "reporter",
+          "say": "What are your demands?"
+        },
+        {
+          "who": "pigeon",
+          "say": "Whole wheat bread. Not this cheap white bread. We have cholesterol."
+        }
+      ],
+      "seconds": 10
+    },
+    {
+      "type": "shot",
+      "characters": [
+        "reporter",
+        "pigeon"
+      ],
+      "visual": "The reporter asks the pigeon a question. The pigeon slowly turns its head to look at a row of freshly washed white cars parked outside the station, then back at the camera.",
+      "camera": "close-up on the pigeon, then a slow push-in on its face",
+      "sound": "tense silence, one pigeon coo, a distant car alarm",
+      "lines": [
+        {
+          "who": "reporter",
+          "say": "And if the station refuses?"
+        },
+        {
+          "who": "pigeon",
+          "say": "Then we start aiming."
+        }
+      ],
+      "seconds": 10
+    }
+  ],
+  "format": "comedy",
+  "slug": "pigeons-go-on-strike-at-the-railway-station",
+  "topic": "Pigeons go on strike at the railway station"
+}
