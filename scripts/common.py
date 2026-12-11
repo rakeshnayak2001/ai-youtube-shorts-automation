@@ -60,8 +60,8 @@ def run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
 
 
 # ---------- formats are kept completely separate ----------
-FORMATS = ("cinematic", "stickman", "facts")
-IDEAS_FILES = {"cinematic": "ideas_cinematic.csv", "stickman": "ideas_stickman.csv", "facts": "ideas_facts.csv"}
+FORMATS = ("comedy", "cinematic", "stickman", "facts")
+IDEAS_FILES = {"comedy": "ideas_comedy.csv", "cinematic": "ideas_cinematic.csv", "stickman": "ideas_stickman.csv", "facts": "ideas_facts.csv"}
 
 
 def active_format(cfg: dict | None = None) -> str:

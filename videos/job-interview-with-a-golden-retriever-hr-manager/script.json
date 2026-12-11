@@ -1,0 +1,152 @@
+{
+  "title": "Job interview with a golden retriever HR manager",
+  "hook_text": "POV: HR is a golden retriever",
+  "caption": "Best interview of my life tbh. Would you take this job? 🐶",
+  "hashtags": [
+    "comedy",
+    "aicomedy",
+    "goldenretriever",
+    "jobinterview",
+    "corporatelife",
+    "officehumor",
+    "funnyreels",
+    "dogsofinstagram",
+    "aivideo",
+    "relatable"
+  ],
+  "style": "Photorealistic corporate office mockumentary, vertical 9:16 smartphone-style video, modern glass meeting room, soft daylight from windows, realistic everyday look, subtle handheld camera",
+  "characters": [
+    {
+      "id": "dog",
+      "name": "The HR manager",
+      "look": "a fluffy golden retriever sitting upright in an office chair behind a desk, wearing a white collared shirt and a loose blue tie and reading glasses, mouth moves as it talks in a warm, cheerful, very friendly man's voice"
+    },
+    {
+      "id": "guy",
+      "name": "The candidate",
+      "look": "a nervous Indian man in his mid-20s, short black hair, light beard, wearing an ill-fitting grey suit, holding a printed resume, speaks in a polite nervous voice"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "shot",
+      "characters": [
+        "dog",
+        "guy"
+      ],
+      "visual": "The golden retriever HR manager sits behind the desk looking at the resume with serious glasses on. The candidate sits across from him, stiff and nervous.",
+      "camera": "medium two-shot across the desk",
+      "sound": "office air conditioning hum, keyboard clicks outside the room",
+      "lines": [
+        {
+          "who": "dog",
+          "say": "So. Where do you see yourself in five years?"
+        },
+        {
+          "who": "guy",
+          "say": "Leading a team, sir. Driving growth."
+        }
+      ],
+      "seconds": 10
+    },
+    {
+      "type": "shot",
+      "characters": [
+        "dog",
+        "guy"
+      ],
+      "visual": "Mid-sentence, the golden retriever suddenly freezes and turns its head fast toward the window, where a squirrel runs along the ledge outside. Its tail wags hard. The candidate stops talking and looks too.",
+      "camera": "close-up on the dog, quick whip pan to the window and back",
+      "sound": "squirrel chitter, tail thumping on the office chair",
+      "lines": [
+        {
+          "who": "guy",
+          "say": "Sir? Sir, my strengths are—"
+        },
+        {
+          "who": "dog",
+          "say": "Squirrel. Sorry. Continue. Actually no. Squirrel."
+        }
+      ],
+      "seconds": 10
+    },
+    {
+      "type": "shot",
+      "characters": [
+        "dog",
+        "guy"
+      ],
+      "visual": "The golden retriever turns back, takes off his glasses, and drops a slobbery tennis ball on the desk, pushing it toward the candidate with his nose. The candidate stares at the ball, then picks it up.",
+      "camera": "medium shot, slow push-in on the tennis ball",
+      "sound": "ball squeak, happy panting",
+      "lines": [
+        {
+          "who": "dog",
+          "say": "Great interview. One last question. Can you throw?"
+        },
+        {
+          "who": "guy",
+          "say": "...Yes?"
+        },
+        {
+          "who": "dog",
+          "say": "You're hired!"
+        }
+      ],
+      "seconds": 10
+    },
+    {
+      "type": "shot",
+      "characters": [
+        "dog",
+        "guy"
+      ],
+      "visual": "Same glass meeting room. The candidate, now holding the tennis ball, leans forward hopefully. The golden retriever HR manager puts his glasses back on and leans in seriously, paws on the desk.",
+      "camera": "medium two-shot across the desk, slow push-in on the dog",
+      "sound": "office air conditioning hum, a happy tail thump",
+      "lines": [
+        {
+          "who": "guy",
+          "say": "And the salary, sir?"
+        },
+        {
+          "who": "dog",
+          "say": "Unlimited treats. Belly rubs on Fridays."
+        },
+        {
+          "who": "guy",
+          "say": "Health insurance?"
+        },
+        {
+          "who": "dog",
+          "say": "Vet included."
+        }
+      ],
+      "seconds": 10
+    },
+    {
+      "type": "shot",
+      "characters": [
+        "dog",
+        "guy"
+      ],
+      "visual": "Next morning in a sunny city park. The candidate, in his grey suit with an office ID card, stands confused next to a park bench where five dogs of different breeds sit upright in business shirts and ties like a team meeting. The golden retriever boss stands in front of them with a tennis ball in his mouth, drops it, and addresses the team.",
+      "camera": "wide shot of the park team meeting, then a slow push-in on the candidate's confused face",
+      "sound": "birds, distant traffic, excited panting",
+      "lines": [
+        {
+          "who": "dog",
+          "say": "Welcome to the team. This quarter's target: catch the mail van."
+        },
+        {
+          "who": "guy",
+          "say": "I need a new job."
+        }
+      ],
+      "seconds": 10
+    }
+  ],
+  "format": "comedy",
+  "slug": "job-interview-with-a-golden-retriever-hr-manager",
+  "topic": "Job interview with a golden retriever HR manager"
+}
