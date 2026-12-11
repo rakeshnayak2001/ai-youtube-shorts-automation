@@ -3,6 +3,7 @@ import {CalculateMetadataFunction, Composition} from 'remotion';
 import {Video} from './Video';
 import {StoryVideo} from './story/StoryVideo';
 import {FilmVideo} from './film/FilmVideo';
+import {ComedyReel} from './comedy/ComedyReel';
 import filmSample from './film/sample-film-props.json';
 import storySample from './story/sample-story-props.json';
 import {VideoProps} from './types';
@@ -58,6 +59,17 @@ export const RemotionRoot: React.FC = () => (
       component={FilmVideo}
       width={1920}
       height={1080}
+      fps={FPS}
+      durationInFrames={300}
+      defaultProps={filmSample as unknown as VideoProps}
+      calculateMetadata={calc}
+    />
+    {/* Comedy Reels format (Instagram): AI clips with their own dialogue */}
+    <Composition
+      id="ComedyReel"
+      component={ComedyReel}
+      width={1080}
+      height={1920}
       fps={FPS}
       durationInFrames={300}
       defaultProps={filmSample as unknown as VideoProps}

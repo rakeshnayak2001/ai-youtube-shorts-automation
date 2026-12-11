@@ -257,6 +257,9 @@ def generate(topic: str | None = None, fmt: str | None = None, plan: dict | None
     if fmt == "cinematic":
         from film import build_film_prompt, validate_film
         builder, checker = build_film_prompt, validate_film
+    elif fmt == "comedy":
+        from comedy import build_comedy_prompt, validate_comedy
+        builder, checker = build_comedy_prompt, validate_comedy
     elif fmt == "stickman":
         builder, checker = build_story_prompt, validate_story
     else:
@@ -285,7 +288,7 @@ def generate(topic: str | None = None, fmt: str | None = None, plan: dict | None
         data["plan"] = plan
     data.setdefault("tags", [])
     write_json(video_dir(slug) / "script.json", data)
-    if fmt == "cinematic":
+    if fmt in ("cinematic", "comedy"):
         from film import write_prompts
         write_prompts(slug)
         print(f"  shot list -> videos/{slug}/shotlist.md")
@@ -297,7 +300,7 @@ def generate(topic: str | None = None, fmt: str | None = None, plan: dict | None
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--topic")
-    ap.add_argument("--format", choices=["cinematic", "stickman", "facts"], help="override config video.format")
+    ap.add_argument("--format", choices=["comedy", "cinematic", "stickman", "facts"], help="override config video.format")
     a = ap.parse_args()
     generate(a.topic, a.format)
     sys.exit(0)

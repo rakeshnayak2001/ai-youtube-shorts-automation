@@ -45,37 +45,99 @@ def film_props(slug: str, script: dict, cfg: dict, allow_missing: bool) -> dict:
             "musicVolume": cin.get("music_volume", 0.12), "letterbox": cin.get("letterbox", False)}
 
 
+def _whisper_words(path, offset: float) -> list[dict] | None:
+    """Word timings from the clip's own audio, if faster-whisper is installed (pip install faster-whisper)."""
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        return None
+    global _WHISPER
+    if "_WHISPER" not in globals():
+        _WHISPER = WhisperModel("small.en", device="cpu", compute_type="int8")
+    segs, _ = _WHISPER.transcribe(str(path), word_timestamps=True, vad_filter=True)
+    return [{"text": w.word.strip(), "start": round(offset + w.start, 3), "end": round(offset + w.end, 3)}
+            for s in segs for w in (s.words or []) if w.word.strip()]
+
+
+def comedy_props(slug: str, script: dict, allow_missing: bool) -> tuple[dict, dict]:
+    """Clips play back to back with their own sound. Captions = the script's dialogue, timed with whisper
+    when available, else spread evenly over each clip's speaking window."""
+    d = video_dir(slug)
+    pub = ROOT / "public" / "films" / slug
+    pub.mkdir(parents=True, exist_ok=True)
+    clips, missing, scenes, words, t = [], [], [], [], 0.0
+    for i, shot in enumerate(script["scenes"], 1):
+        src = d / "clips" / f"shot_{i:02d}.mp4"
+        if src.exists():
+            dst = pub / src.name
+            if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
+                shutil.copy2(src, dst)
+            secs = round(clip_seconds(src), 3)
+            clips.append({"src": f"films/{slug}/{src.name}", "seconds": secs})
+        else:
+            missing.append(i)
+            secs = float(shot.get("seconds", 10))
+            clips.append(None)
+        scenes.append({"start": round(t, 3), "duration": secs})
+        said = [w for ln in (shot.get("lines") or []) for w in ln["say"].split()]
+        timed = _whisper_words(src, t) if src.exists() and said else None
+        if timed:
+            words += timed
+        elif said:
+            a, b = t + 0.5, t + secs - 0.7
+            step = (b - a) / len(said)
+            words += [{"text": w, "start": round(a + k * step, 3), "end": round(a + (k + 1) * step, 3)}
+                      for k, w in enumerate(said)]
+        t += secs
+    if missing and not allow_missing:
+        raise SystemExit(f"Missing clips for shots {missing}. Generate them first "
+                         f"(/film-clips {slug} or scripts/fal_video.py {slug}), or preview with --allow-missing.")
+    timings = {"scenes": scenes, "words": words, "total": round(t - 0.6, 3)}
+    write_json(d / "timings.json", timings)
+    return {"clips": clips}, timings
+
+
 def render(slug: str, formats: list[str] | None = None, allow_missing: bool = False) -> list[str]:
     cfg = load_config()
     d = video_dir(slug)
     script = read_json(d / "script.json")
     fmt_name = script.get("format", cfg["video"].get("format"))
+    if fmt_name == "comedy":
+        comedy_props(slug, script, allow_missing)  # writes timings.json (no narrator voice)
     story = fmt_name == "stickman"
     film = fmt_name == "cinematic"
+    comedy = fmt_name == "comedy"
     props = {
         "script": script,
         "timings": read_json(d / "timings.json"),
-        "audioSrc": f"audio/{slug}.mp3",
+        "audioSrc": None if comedy else f"audio/{slug}.mp3",
         "theme": (cfg["video"].get("theme_presets", {}).get(fmt_name) or cfg["video"].get("theme", {})),
         "character": cfg.get("story", {}).get("character", {}),
     }
     if film:
         props["film"] = film_props(slug, script, cfg, allow_missing)
+    if comedy:
+        props["film"] = comedy_props(slug, script, allow_missing)[0]
     props_path = d / "props.json"
     write_json(props_path, props)
 
     dest = out_dir(fmt_name)  # out/cinematic, out/stickman, ...
     npx = which("npx.cmd" if IS_WINDOWS else "npx")
     outputs = []
-    default_formats = cfg.get("cinematic", {}).get("formats") if film else None
+    default_formats = (cfg.get("cinematic", {}).get("formats") if film
+                       else ["Reel"] if comedy else None)
     for fmt in formats or default_formats or cfg["video"].get("formats", ["Short"]):
         out = dest / f"{slug}-{fmt.lower()}.mp4"
-        comp = f"Story{fmt}" if story else f"Film{fmt}" if film else fmt
+        comp = (f"Story{fmt}" if story else f"Film{fmt}" if film
+                else "ComedyReel" if comedy else fmt)
         run([npx, "remotion", "render", "src/index.ts", comp, str(out),
              f"--props={props_path}", "--codec=h264", "--crf=20"]
             + ([f"--browser-executable={os.environ['REMOTION_BROWSER']}"] if os.environ.get("REMOTION_BROWSER") else []),
             cwd=ROOT)
         print(f"  video -> {out.relative_to(ROOT)}")
+        if comedy:
+            from comedy import ig_caption
+            out.with_suffix(".txt").write_text(ig_caption(script), encoding="utf-8")
         outputs.append(str(out))
     return outputs
 

@@ -55,6 +55,10 @@ def upload(slug: str, file: str | None = None) -> str:
     cfg = load_config()["upload"]
     script = read_json(video_dir(slug) / "script.json")
     fmt = script.get("format", "stickman")
+    if fmt == "comedy":
+        print(f"  comedy Reels are for Instagram: post out/comedy/{slug}-reel.mp4 with the caption in the .txt "
+              "next to it (turn on Instagram's 'AI info' label). No YouTube upload.")
+        return ""
     if not channel_linked(fmt):
         # never mix formats: a stickman video is never uploaded to the cinematic channel (and vice versa)
         print(f"  upload skipped: no YouTube channel linked for '{fmt}' videos "
