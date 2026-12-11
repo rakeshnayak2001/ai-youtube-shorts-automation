@@ -59,6 +59,46 @@ def _whisper_words(path, offset: float) -> list[dict] | None:
             for s in segs for w in (s.words or []) if w.word.strip()]
 
 
+def _voiced_spans(path, secs: float) -> list[tuple[float, float]]:
+    """Rough speech spans from the clip's audio (speech band + silencedetect, adaptive threshold).
+    Used to time captions when whisper is not installed."""
+    import re
+    for db in (-34, -30, -26, -22, -18):
+        r = subprocess.run([which("ffmpeg"), "-hide_banner", "-i", str(path), "-af",
+                            f"highpass=f=250,lowpass=f=3500,silencedetect=noise={db}dB:d=0.3", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        starts = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", r.stderr)]
+        ends = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", r.stderr)]
+        spans, t = [], 0.0
+        for a, b in zip(starts, ends + [secs] * (len(starts) - len(ends))):
+            if a - t >= 0.35:
+                spans.append((t, a))
+            t = b
+        if secs - t >= 0.35:
+            spans.append((t, secs))
+        voiced = sum(b - a for a, b in spans)
+        if len(spans) >= 2 and 0.25 * secs <= voiced <= 0.85 * secs:
+            return spans
+    return []
+
+
+def _spread(words: list[str], spans: list[tuple[float, float]], offset: float) -> list[dict]:
+    """Give each word a slot inside the speech spans, proportional to its length."""
+    total = sum(b - a for a, b in spans)
+    weights = [len(w) + 2 for w in words]
+    per = total / sum(weights)
+    out, si, pos = [], 0, spans[0][0]
+    for w, wt in zip(words, weights):
+        need = wt * per
+        while si < len(spans) - 1 and pos + need > spans[si][1] + 0.05:
+            si += 1
+            pos = spans[si][0]
+        end = min(pos + need, spans[si][1])
+        out.append({"text": w, "start": round(offset + pos, 3), "end": round(offset + max(end, pos + 0.12), 3)})
+        pos = end
+    return out
+
+
 def comedy_props(slug: str, script: dict, allow_missing: bool) -> tuple[dict, dict]:
     """Clips play back to back with their own sound. Captions = the script's dialogue, timed with whisper
     when available, else spread evenly over each clip's speaking window."""
@@ -84,10 +124,8 @@ def comedy_props(slug: str, script: dict, allow_missing: bool) -> tuple[dict, di
         if timed:
             words += timed
         elif said:
-            a, b = t + 0.5, t + secs - 0.7
-            step = (b - a) / len(said)
-            words += [{"text": w, "start": round(a + k * step, 3), "end": round(a + (k + 1) * step, 3)}
-                      for k, w in enumerate(said)]
+            spans = _voiced_spans(src, secs) if src.exists() else []
+            words += _spread(said, spans or [(0.5, secs - 0.7)], t)
         t += secs
     if missing and not allow_missing:
         raise SystemExit(f"Missing clips for shots {missing}. Generate them first "
