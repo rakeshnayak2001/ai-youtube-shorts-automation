@@ -26,5 +26,10 @@
       "Bash(python scripts/veo_api.py:*)",
       "Bash(py scripts/veo_api.py:*)"
     ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
   }
 }
